@@ -1,0 +1,9 @@
+# Only the source goes up; Vercel installs dependencies and builds on its side.
+node_modules
+.next
+public/vendor
+coverage
+*.tsbuildinfo
+next-env.d.ts
+.env*
+!.env.example

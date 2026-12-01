@@ -1,0 +1,130 @@
+@import "tailwindcss";
+
+@theme {
+  --color-bg: #08090b;
+  --color-fg: #e9ebee;
+  --color-muted: #8d939c;
+  --color-faint: #5a606a;
+  --color-line: rgb(255 255 255 / 0.07);
+  --color-line-strong: rgb(255 255 255 / 0.13);
+  --color-accent: #f5b544;
+  --color-accent-fg: #1c1306;
+  --color-ok: #4ade80;
+  --color-warn: #f5b544;
+  --color-bad: #ff7a8a;
+
+  --font-sans: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-geist-mono), ui-monospace, monospace;
+
+  --animate-rise: rise 0.6s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+  --animate-pulse-soft: pulse-soft 2.4s ease-in-out infinite;
+
+  @keyframes rise {
+    from {
+      opacity: 0;
+      transform: translateY(10px) scale(0.985);
+    }
+  }
+  @keyframes pulse-soft {
+    50% {
+      opacity: 0.45;
+    }
+  }
+}
+
+/* Boxes settling into a flat load preview (SVG units are metres). */
+@keyframes drop {
+  from {
+    opacity: 0;
+    transform: translateY(-0.6px);
+  }
+}
+
+/* Landing sections rise into view as they scroll in, where the browser supports scroll-driven animation. */
+@keyframes reveal {
+  from {
+    opacity: 0;
+    transform: translateY(24px);
+  }
+}
+@supports (animation-timeline: view()) {
+  .reveal {
+    animation: reveal linear both;
+    animation-timeline: view();
+    animation-range: entry 0% entry 40%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  ::before,
+  ::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+/* Floating glass panel that sits over the 3D viewport. */
+@utility panel {
+  background: rgb(15 17 21 / 0.72);
+  backdrop-filter: blur(18px) saturate(140%);
+  -webkit-backdrop-filter: blur(18px) saturate(140%);
+  border: 1px solid var(--color-line);
+  border-radius: 16px;
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 0.04),
+    0 24px 48px -24px rgb(0 0 0 / 0.7);
+}
+
+@utility tnum {
+  font-variant-numeric: tabular-nums;
+}
+
+html,
+body {
+  height: 100%;
+}
+
+body {
+  background: var(--color-bg);
+  color: var(--color-fg);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+}
+
+::selection {
+  background: rgb(245 181 68 / 0.3);
+}
+
+/* Quiet scrollbars inside panels. */
+.scroll-thin {
+  scrollbar-width: thin;
+  scrollbar-color: rgb(255 255 255 / 0.1) transparent;
+}
+
+input[type="range"].scrubber {
+  appearance: none;
+  background: transparent;
+  cursor: pointer;
+}
+input[type="range"].scrubber::-webkit-slider-thumb {
+  appearance: none;
+  width: 2px;
+  height: 22px;
+  background: var(--color-accent);
+  box-shadow: 0 0 12px var(--color-accent);
+}
+input[type="range"].scrubber::-moz-range-thumb {
+  width: 2px;
+  height: 22px;
+  border: 0;
+  border-radius: 0;
+  background: var(--color-accent);
+  box-shadow: 0 0 12px var(--color-accent);
+}
